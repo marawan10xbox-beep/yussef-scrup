@@ -1,0 +1,159 @@
+{
+  "skills": {
+    "accessibility": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
+      "skillPath": "skills/accessibility/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
+    },
+    "animation-performance": {
+      "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+      "computedHash": "c22e5445bae87fb9ff6d22541552dcb40b4e36bc819689da7c1af9adfbc36a7a",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "api-and-interface-design": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "f8cb4ee59fe787bf94bfe40086ca4652d3cb738e16805d10acca2da3b80a001e",
+      "skillPath": "skills/api-and-interface-design/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "architecture-patterns": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "bfd02e3b52c08838d3a93ac17def96318a41a00f77798f162bfb78669d38e713",
+      "skillPath": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "design-system-patterns": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "b2eb6f062b2b5c716eb0a33ff937559b2bf26440aaba88d0cc3d4e88517db0b1",
+      "skillPath": "plugins/ui-design/skills/design-system-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "aa68c188ed117887708f51c7cc051a837e2f955f",
+      "computedHash": "eef1286b68248a1e06278bc21833a44f61d0bc9bea17a3191cc2a254b15313c7",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "fullstack-guardian": {
+      "commit": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+      "computedHash": "269967425189416ab717d16a5fb05b296c5ef520f86f806aa4a6e54652b74a2a",
+      "skillPath": "plugin/skills/fullstack-guardian/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "interaction-design": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "584caf0ce8817a4b93ec9d253d3d36e67d2ea3d137764653652caba89002c47d",
+      "skillPath": "plugins/ui-design/skills/interaction-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "internationalization-i18n": {
+      "commit": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "computedHash": "a3afef862df944b165fb1f40c4f49961bf39d582669d6e7fbc8490eebb21d0d4",
+      "skillPath": "internationalization-i18n/SKILL.md",
+      "source": "Mindrally/skills",
+      "sourceType": "github"
+    },
+    "nodejs-backend-patterns": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "e478380e9c9d245d0c4caf6574d00934aca71fc62101e571262cdd26f958f4f1",
+      "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "offers": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "3641ad9980f4cfb0e5b8810b0cfecd7f724b9e0076152930c06de8884d1ad791",
+      "skillPath": "skills/offers/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "performance-optimization": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "805ec07fe8c65b5d13cdece88c33174532e3f6a985587c39f321889198d51053",
+      "skillPath": "skills/performance-optimization/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "review-animations": {
+      "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+      "computedHash": "8215466a2b0eda64c03974209488d6e084623e7e867d59180f63cc4f0f794338",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "schema": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "f8704ea70fc7d7ff985b9d902e52bac2d455baa6678b803b4306c8afb99997b1",
+      "skillPath": "skills/schema/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "storefront-best-practices": {
+      "commit": "e56ec9fdccfe1431f1a8625d80ba19b6ad5739c0",
+      "computedHash": "d4be3550480827899368f5982bc79c373d31fa20a560e4ce5450b4d5fc14ac09",
+      "skillPath": "plugins/ecommerce-storefront/skills/storefront-best-practices/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
+    },
+    "systematic-debugging": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "14693affd1af7c3c480d49856f25f3315dd19c418d9ec554da4890f533825153",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "a998fdd65285114bf17fd79e608201307db60550",
+      "computedHash": "0ce062b3d0509b10d40c72124b8df5c8d5e820a694fa4012e563b4aaaa8ee9b4",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

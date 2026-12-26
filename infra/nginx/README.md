@@ -1,0 +1,1 @@
+See [deployment](../../docs/DEPLOYMENT_AR.md). Only edge publishes ports. Use a single SAN certificate for the three hosts. The upstream API trusts exactly one local proxy hop. Never expose it directly.

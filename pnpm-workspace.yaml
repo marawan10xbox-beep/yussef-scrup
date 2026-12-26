@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  msgpackr-extract: true
+  esbuild: true
+  argon2: true
+  sharp: true
+  '@nestjs/core': false
+  unrs-resolver: true
+  '@scarf/scarf': false
+  '@tailwindcss/oxide': true
+  msw: false
+  protobufjs: false
+  core-js: false
+strictPeerDependencies: true

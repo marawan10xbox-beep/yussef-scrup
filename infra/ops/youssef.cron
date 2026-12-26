@@ -1,0 +1,4 @@
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+17 1 * * * root cd /opt/youssef && bash infra/ops/backup.sh
+*/5 * * * * root cd /opt/youssef && bash infra/ops/monitor.sh

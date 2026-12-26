@@ -1,0 +1,29 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "packages/*/*.ts",
+    "packages/*/*.tsx",
+    "packages/*/*.css",
+    "packages/config/*.json",
+    ".env"
+  ],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "start": {
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["API_URL", "NEXT_PUBLIC_API_URL", "STORE_ORIGIN","ADMIN_ORIGIN","NEXT_PUBLIC_METRICS","INDEX_STORE","GOOGLE_SITE_VERIFICATION"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
+    }
+  }
+}

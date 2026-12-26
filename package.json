@@ -1,0 +1,36 @@
+{
+  "name": "youssef-eyewear",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.19 <25"
+  },
+  "scripts": {
+    "dev": "turbo run dev --env-mode=loose",
+    "start": "turbo run start --env-mode=loose",
+    "build": "turbo run build --concurrency=1 --env-mode=loose",
+    "typecheck": "tsc -p . && turbo run typecheck --concurrency=2",
+    "lint": "eslint apps packages tests",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "seed": "pnpm --filter @ye/api seed",
+    "admin:bootstrap": "pnpm --filter @ye/api bootstrap",
+    "infra:up": "docker compose -f infra/docker/compose.yml up -d --wait",
+    "infra:down": "docker compose -f infra/docker/compose.yml down"
+  },
+  "devDependencies": {
+    "turbo": "2.11.17",
+    "vitest": "5.1.2",
+    "vite": "8.4.4",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1",
+    "typescript-eslint": "8.76.0",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3",
+    "@types/node": "24.19.5"
+  }
+}

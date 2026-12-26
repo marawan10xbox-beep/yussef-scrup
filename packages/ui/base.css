@@ -1,0 +1,207 @@
+@import '@fontsource-variable/alexandria';
+@import '@fontsource-variable/manrope';
+@source "./index.tsx";
+:root {
+  --arabic: 'Alexandria Variable', sans-serif;
+  --latin: 'Manrope Variable', sans-serif;
+  --unit: 0.5rem;
+  --gutter: clamp(20px, 4.6vw, 96px);
+  --section: clamp(38px, 4vw, 78px);
+  --shadow: 0 12px 48px #0002;
+  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --fast: 140ms;
+  --display: clamp(3rem, 5.35vw, 7rem);
+  --heading: clamp(1.65rem, 2.55vw, 3.25rem);
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-block-start: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: calc(100% * var(--scale));
+  font-family: var(--latin);
+}
+html[dir='rtl'] {
+  font-family: var(--arabic);
+}
+body {
+  margin: 0;
+  line-height: 1.65;
+}
+button,
+a,
+input,
+textarea,
+summary {
+  touch-action: manipulation;
+}
+button,
+summary,
+a,
+input[type='color'] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.skip {
+  position: fixed;
+  inset-block-start: -120px;
+  z-index: 100;
+  inset-inline-start: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12px;
+}
+.skip:focus {
+  inset-block-start: 12px;
+}
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  white-space: nowrap;
+  line-height: 1;
+}
+.wordmark span {
+  font: 900 34px/1.35 var(--arabic);
+  transform: skewX(-8deg);
+}
+.wordmark small {
+  font: 800 8px/1.8 var(--latin);
+  letter-spacing: 2px;
+}
+.control {
+  border-radius: var(--button-radius);
+  transition:
+    background-color var(--speed) var(--ease),
+    color var(--speed);
+  gap: 1rem;
+}
+.regular {
+  min-height: 50px;
+  padding: 12px 26px;
+  font-size: 0.93rem;
+}
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.light {
+  background: #fff;
+  color: #202020;
+}
+.outline-button {
+  border: 1px solid currentColor;
+}
+.solid:hover,
+.light:hover,
+.outline-button:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.ghost:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+svg.lucide {
+  stroke-width: 1.65;
+}
+.drawer,
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+.scrim {
+  background: #0007;
+}
+.drawer {
+  inset-inline-start: auto;
+  width: min(450px, 100%);
+  padding: 32px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  z-index: 11;
+}
+.field {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  margin-block: 8px 20px;
+  background: var(--paper);
+}
+@media (max-width: 760px) {
+  .wordmark span {
+    font-size: 26px;
+  }
+  .wordmark small {
+    font-size: 6px;
+    letter-spacing: 1.4px;
+  }
+  .icon {
+    width: 40px;
+    height: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.wordmark {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-items: center;
+  column-gap: 6px;
+}
+.wordmark .glyph {
+  width: 46px;
+  grid-row: 1/3;
+  transform: rotate(-12deg);
+}
+.wordmark span {
+  font-size: 29px;
+  line-height: 1.35;
+  transform: skew(-11deg) scaleX(1.05);
+}
+.wordmark small {
+  font-size: 7px;
+  letter-spacing: 1.28px;
+}
+.drawer {
+  overscroll-behavior: contain;
+  padding-block-end: calc(32px + env(safe-area-inset-bottom));
+}
+@media (max-width: 760px) {
+  .wordmark .glyph {
+    width: 31px;
+  }
+  .wordmark span {
+    font-size: 22px;
+  }
+  .wordmark small {
+    font-size: 5.4px;
+    letter-spacing: 1px;
+  }
+}

@@ -1,0 +1,124 @@
+x-base: &base
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "5"}
+  security_opt: [no-new-privileges:true]
+x-app: &app
+  <<: *base
+  init: true
+  healthcheck:
+    test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:'+process.env.PORT+(process.env.APP==='api'?'/v1/health':'/healthz')).then(r=>process.exit(r.ok?0:1))\""]
+    interval: 15s
+    timeout: 8s
+    retries: 8
+x-build: &build
+  context: .
+  dockerfile: infra/docker/Dockerfile
+x-public: &public
+  STORE_ORIGIN: https://${STORE_HOST:?}
+  ADMIN_ORIGIN: https://${ADMIN_HOST:?}
+  NEXT_PUBLIC_API_URL: https://${API_HOST:?}
+  NEXT_PUBLIC_METRICS: ${NEXT_PUBLIC_METRICS:-false}
+services:
+  mongo:
+    <<: *base
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: operator
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?}
+      DB_PASSWORD: ${DB_PASSWORD:?}
+    entrypoint:
+      - bash
+      - -ec
+      - |
+        if [ ! -s /data/configdb/key ]; then openssl rand -base64 512 > /data/configdb/key; fi
+        chmod 400 /data/configdb/key
+        chown mongodb:mongodb /data/configdb/key
+        exec docker-entrypoint.sh mongod --auth --keyFile /data/configdb/key --replSet rs0 --bind_ip_all
+    volumes:
+      - data:/data/db
+      - replica:/data/configdb
+      - ./infra/docker/rs.js:/opt/rs.js:ro
+    healthcheck:
+      test: ["CMD-SHELL","[ \"$$(cat /proc/1/comm)\" = mongod ] && mongosh --quiet /opt/rs.js"]
+      interval: 15s
+      timeout: 12s
+      retries: 15
+  redis:
+    <<: *base
+    image: redis:8-alpine
+    user: redis
+    environment: {REDISCLI_AUTH: "${REDIS_PASSWORD:?}"}
+    command: ["sh","-ec","umask 077; echo requirepass $$REDISCLI_AUTH > /tmp/redis.conf; exec redis-server /tmp/redis.conf --appendonly yes --maxmemory-policy noeviction"]
+    volumes: ["cache:/data"]
+    healthcheck:
+      test: ["CMD-SHELL","redis-cli ping | grep -q PONG"]
+      interval: 10s
+      retries: 8
+  api:
+    <<: *app
+    image: ${COMPOSE_PROJECT_NAME:?}-api:${RELEASE:?}
+    build:
+      <<: *build
+      args: {APP: api}
+    depends_on:
+      mongo: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    env_file: ["${API_SECRETS:?}"]
+    environment:
+      <<: *public
+      PORT: '4000'
+      MONGO_URL: mongodb://store:${DB_PASSWORD:?}@mongo:27017/youssef?replicaSet=rs0&directConnection=true
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379/0
+      NODE_ENV: production
+      ALLOW_DEMO: 'false'
+      MFA_KEY: ${MFA_KEY:?}
+  storefront:
+    <<: *app
+    image: ${COMPOSE_PROJECT_NAME:?}-storefront:${RELEASE:?}
+    build:
+      <<: *build
+      args: {<<: *public, APP: storefront}
+    environment:
+      <<: *public
+      PORT: '3000'
+      API_URL: http://api:4000
+      INDEX_STORE: ${INDEX_STORE:-false}
+      GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+    depends_on:
+      api: {condition: service_healthy}
+  admin:
+    <<: *app
+    image: ${COMPOSE_PROJECT_NAME:?}-admin:${RELEASE:?}
+    build:
+      <<: *build
+      args: {<<: *public, APP: admin}
+    environment:
+      <<: *public
+      PORT: '3001'
+    depends_on:
+      api: {condition: service_healthy}
+  edge:
+    <<: *base
+    image: nginx:stable-alpine
+    environment:
+      STORE_HOST: ${STORE_HOST:?}
+      ADMIN_HOST: ${ADMIN_HOST:?}
+      API_HOST: ${API_HOST:?}
+      NGINX_ENVSUBST_FILTER: "^(STORE_HOST|ADMIN_HOST|API_HOST)$"
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./infra/nginx/site.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${TLS_DIR:?}:/etc/letsencrypt:ro
+      - /var/www/acme:/var/www/acme:ro
+    depends_on:
+      storefront: {condition: service_healthy}
+      admin: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1/healthz"]
+      interval: 15s
+volumes:
+  data:
+  replica:
+  cache:

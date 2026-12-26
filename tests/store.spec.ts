@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+test('Arabic first, published CMS, keyboard search and English switch', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('النضاره كما يجب ان تكون')
+  await expect(page.locator('[data-product]')).toHaveCount(4)
+  await page.keyboard.press('Tab')
+  await expect(page.locator('a[href="#main"]')).toBeFocused()
+  await page.getByRole('button', { name: 'بحث', exact: true }).click()
+  await page.getByRole('searchbox').fill('Zamalek')
+  await expect(page.getByRole('dialog').getByText(/Zamalek/)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('link', { name: 'English' }).click()
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
+  await expect(page.getByRole('button', { name: 'Next slide' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Eyewear with character')
+})
+for (const width of [390, 1440])
+  test('no overflow and axe at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await page.waitForLoadState('networkidle')
+    await page.screenshot({ path: 'test-results/store-' + width + '.png', fullPage: true })
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width)
+    const result = await new AxeBuilder({ page }).analyze()
+    expect(result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([])
+  })
+test('admin shell protects edits', async ({ page }) => {
+  await page.goto('http://localhost:3001/')
+  await expect(page.locator('input[type=password]')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'نشر' })).toHaveCount(0)
+})
