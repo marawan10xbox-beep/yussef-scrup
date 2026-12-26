@@ -1,5 +1,23 @@
 # After Phase 5 of 5
 
+## December 27, 2026 · GitHub handoff
+
+Keep the two local branches together. The complete version is `codex/ci-verification`, based on `codex/store-platform`. Confirm the owner and repository URL, sign in to the authorized account with Git Credential Manager and inspect remote refs. If there is existing history, check ancestry and agree on the integration base before requesting a merge. Do not overwrite unrelated work.
+
+For a confirmed destination without conflicting branch names, set `origin` to its HTTPS clone URL without credentials. Run these from the complete branch.
+
+```powershell
+git status --short --branch
+node infra/ops/check-index.mjs
+git ls-remote --symref origin HEAD 'refs/heads/*'
+git push --dry-run --atomic origin codex/store-platform codex/ci-verification
+git push --atomic -u origin codex/store-platform codex/ci-verification
+git ls-remote --heads origin codex/store-platform codex/ci-verification
+git branch -v --no-abbrev
+```
+
+Stop on any error. Verify both full commit IDs remotely and inspect the hosted checks. No force push, automatic merge, release, or main update. On a new empty remote, the first pushed branch may become its default. The launch gates below remain in effect.
+
 ## December 23, 2026 · Local single hero
 
 Use the [latest hero review](REVIEW.md). The stored demo may still contain the old title and extra slides. The approved display text and first-slide-only behavior are covered in [CMS registry](CMS_REGISTRY.md). Do not reseed to update it. Verify the portrait on the owner's physical phone before any live release. No deployment was requested.

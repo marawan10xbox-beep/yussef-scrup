@@ -1,5 +1,9 @@
 # Phase 5 release checkpoint · 2026-12-22, Cairo
 
+## December 27, 2026 · Git handoff
+
+The local branch `codex/ci-verification` extends `codex/store-platform` (279724f) with GitHub verification and manually gated release workflows. The Git index check passed, including a separate rejection test with a temporary Git repository. Ran Prettier on both workflows and checked shell syntax locally. Hosted CI, production deployment and a GitHub push are unverified. At preparation there was no Git remote, signed-in GitHub CLI, Credential Manager account or connected GitHub plugin. Commits use a command-scoped Codex identity because the workstation had no configured Git author. No global Git configuration changes. See [branch handoff](NEXT_PHASE.md).
+
 ## December 27, 2026 · Local arm rig and source snapshot
 
 Rechecked the workstation after the earlier runs. The app ports were idle. The initialized native demo passed its configuration check. Ran `run.cmd native` with no seed or migration. The live local demo check passed with seven demo products. The right hand now follows the head and outer frame using a two-segment arm, separate wrist orientation and thickness-sensitive contact. Regenerated the still with Chrome and `node render-mascot.mjs`. See [test results](TEST_REPORT.md) and [visual review](REVIEW.md).

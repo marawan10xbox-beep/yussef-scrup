@@ -1,0 +1,31 @@
+name: Controlled release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: youssef-release
+jobs:
+  staging:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, ye-staging]
+    environment: staging
+    steps:
+      - name: Verify preapproved staging checkout
+        env:
+          YE_ENV: /etc/youssef/staging.env
+        run: |
+          cd /opt/youssef
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash infra/ops/deploy.sh release
+  production:
+    needs: staging
+    runs-on: [self-hosted, ye-production]
+    environment: production
+    steps:
+      - name: Deploy approved production revision
+        env:
+          YE_ENV: /etc/youssef/production.env
+        run: |
+          cd /opt/youssef
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash infra/ops/deploy.sh release

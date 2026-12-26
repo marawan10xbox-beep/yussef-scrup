@@ -1,5 +1,9 @@
 # Current limits and launch blockers
 
+## December 27, 2026 · GitHub
+
+The GitHub destination and credentials were unavailable during local branch preparation. The index guard checks selected private paths and populated secret fields in environment templates. It cannot detect all secrets or protect a branch already pushed. Run it locally before sharing work and independently review the diff. Hosted CI and environment protection rules require verification on the target repository.
+
 ## Local admin refresh · December 22, 2026
 
 The compact UI retains existing workflow boundaries. Archive is not a general undo system. Only products have a restore-to-draft action here. Other soft-archived identifiers remain reserved. Linked rows can be rejected and filters target the current page. Stock, tickets, payment methods, business settings, order transitions and evidence use constrained operations. The isolated test data cannot establish that all production combinations, files or credentials are configured. The latest preview was started via the native launcher in a hidden local process. Check the active ports before a restart. A nested Windows PowerShell session needed the built-in Modules path restored in its own PSModulePath to resolve Get-FileHash. No global policy or machine settings were changed.

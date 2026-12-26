@@ -1,0 +1,89 @@
+name: Verify store
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: verify-store-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  repository:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: node --test infra/ops/check-index.test.mjs
+      - run: node infra/ops/check-index.mjs
+  preview:
+    needs: repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the isolated local demo and verify it after restart
+        run: |
+          set -euo pipefail
+          demo() { docker compose -f compose.demo.yml "$@"; }
+          verify() {
+            curl -fsS http://127.0.0.1:4000/v1/page | jq -e '.demo and (.content.sections | length > 0)' >/dev/null
+            curl -fsS http://127.0.0.1:4000/v1/products | jq -e '.total > 0 and all(.items[]; .demo)' >/dev/null
+            for port in 3000 3001; do
+              curl -fsS "http://127.0.0.1:$port/ar" | grep 'dir="rtl"' >/dev/null
+              curl -fsS "http://127.0.0.1:$port/en" | grep 'dir="ltr"' >/dev/null
+            done
+          }
+          demo up -d --build --wait --wait-timeout 240
+          verify
+          demo stop web
+          demo up -d --wait --wait-timeout 240
+          verify
+      - if: always()
+        run: docker compose -f compose.demo.yml down
+  test:
+    needs: repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Install the pinned pnpm version
+        run: |
+          manager=$(node -p "require('./package.json').packageManager")
+          [[ "$manager" =~ ^pnpm@[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm install --global "$manager"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: |
+          for file in infra/ops/*.sh; do bash -n "$file"; done
+          cp .env.example .env
+          pnpm infra:up
+          pnpm seed
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          pnpm audit --prod --audit-level high
+          pnpm build
+      - run: |
+          pnpm start > /tmp/youssef.log 2>&1 &
+          trap 'kill "$!" || true' EXIT
+          for url in localhost:4000/v1/health localhost:3000/ar localhost:3001/ar; do
+            curl -fsS --retry 20 --retry-connrefused --retry-delay 2 "$url" >/dev/null
+          done
+          pnpm e2e
+      - name: Validate Linux deployment
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y age
+          bash infra/ops/ci-drill.sh
+      - if: always()
+        run: pnpm infra:down
